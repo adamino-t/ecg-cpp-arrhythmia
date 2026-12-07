@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/Applications/VsCode/ecg-cpp-arrhythmia/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -arch arm64 -mmacosx-version-min=10.15 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/wfdb_to_csv.dir/src/wfdb_to_csv.cpp.o -o wfdb_to_csv  libwfdb.a

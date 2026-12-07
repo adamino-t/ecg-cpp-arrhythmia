@@ -1,0 +1,2 @@
+/usr/bin/ar qc libwfdb.a CMakeFiles/wfdb.dir/src/wfdb.cpp.o
+/usr/bin/ranlib libwfdb.a
