@@ -1,4 +1,5 @@
 /Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles/wfdb.dir
+/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles/ecg.dir
 /Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles/wfdb_to_csv.dir
 /Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles/edit_cache.dir
 /Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles/rebuild_cache.dir

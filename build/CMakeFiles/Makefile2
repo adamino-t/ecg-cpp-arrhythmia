@@ -64,11 +64,13 @@ CMAKE_BINARY_DIR = /Applications/VsCode/ecg-cpp-arrhythmia/build
 
 # The main recursive "all" target.
 all: CMakeFiles/wfdb.dir/all
+all: CMakeFiles/ecg.dir/all
 all: CMakeFiles/wfdb_to_csv.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/wfdb.dir/codegen
+codegen: CMakeFiles/ecg.dir/codegen
 codegen: CMakeFiles/wfdb_to_csv.dir/codegen
 .PHONY : codegen
 
@@ -78,6 +80,7 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/wfdb.dir/clean
+clean: CMakeFiles/ecg.dir/clean
 clean: CMakeFiles/wfdb_to_csv.dir/clean
 .PHONY : clean
 
@@ -88,7 +91,7 @@ clean: CMakeFiles/wfdb_to_csv.dir/clean
 CMakeFiles/wfdb.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/wfdb.dir/build.make CMakeFiles/wfdb.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/wfdb.dir/build.make CMakeFiles/wfdb.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=1,2 "Built target wfdb"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=9,10 "Built target wfdb"
 .PHONY : CMakeFiles/wfdb.dir/all
 
 # Build rule for subdir invocation for target.
@@ -105,7 +108,7 @@ wfdb: CMakeFiles/wfdb.dir/rule
 # codegen rule for target.
 CMakeFiles/wfdb.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/wfdb.dir/build.make CMakeFiles/wfdb.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=1,2 "Finished codegen for target wfdb"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=9,10 "Finished codegen for target wfdb"
 .PHONY : CMakeFiles/wfdb.dir/codegen
 
 # clean rule for target.
@@ -114,13 +117,45 @@ CMakeFiles/wfdb.dir/clean:
 .PHONY : CMakeFiles/wfdb.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/ecg.dir
+
+# All Build rule for target.
+CMakeFiles/ecg.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Built target ecg"
+.PHONY : CMakeFiles/ecg.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/ecg.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles 8
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ecg.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles 0
+.PHONY : CMakeFiles/ecg.dir/rule
+
+# Convenience name for target.
+ecg: CMakeFiles/ecg.dir/rule
+.PHONY : ecg
+
+# codegen rule for target.
+CMakeFiles/ecg.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Finished codegen for target ecg"
+.PHONY : CMakeFiles/ecg.dir/codegen
+
+# clean rule for target.
+CMakeFiles/ecg.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/clean
+.PHONY : CMakeFiles/ecg.dir/clean
+
+#=============================================================================
 # Target rules for target CMakeFiles/wfdb_to_csv.dir
 
 # All Build rule for target.
 CMakeFiles/wfdb_to_csv.dir/all: CMakeFiles/wfdb.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/wfdb_to_csv.dir/build.make CMakeFiles/wfdb_to_csv.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/wfdb_to_csv.dir/build.make CMakeFiles/wfdb_to_csv.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=3,4 "Built target wfdb_to_csv"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=11,12 "Built target wfdb_to_csv"
 .PHONY : CMakeFiles/wfdb_to_csv.dir/all
 
 # Build rule for subdir invocation for target.
@@ -137,7 +172,7 @@ wfdb_to_csv: CMakeFiles/wfdb_to_csv.dir/rule
 # codegen rule for target.
 CMakeFiles/wfdb_to_csv.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/wfdb_to_csv.dir/build.make CMakeFiles/wfdb_to_csv.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=3,4 "Finished codegen for target wfdb_to_csv"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=11,12 "Finished codegen for target wfdb_to_csv"
 .PHONY : CMakeFiles/wfdb_to_csv.dir/codegen
 
 # clean rule for target.

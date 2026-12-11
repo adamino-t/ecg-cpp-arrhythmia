@@ -130,6 +130,19 @@ wfdb/fast:
 .PHONY : wfdb/fast
 
 #=============================================================================
+# Target rules for targets named ecg
+
+# Build rule for target.
+ecg: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ecg
+.PHONY : ecg
+
+# fast build rule for target.
+ecg/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/build
+.PHONY : ecg/fast
+
+#=============================================================================
 # Target rules for targets named wfdb_to_csv
 
 # Build rule for target.
@@ -149,6 +162,174 @@ wfdb_to_csv/fast:
 test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/all
 .PHONY : test_prep/all
+
+src/biquad_filter.o: src/biquad_filter.cpp.o
+.PHONY : src/biquad_filter.o
+
+# target to build an object file
+src/biquad_filter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/biquad_filter.cpp.o
+.PHONY : src/biquad_filter.cpp.o
+
+src/biquad_filter.i: src/biquad_filter.cpp.i
+.PHONY : src/biquad_filter.i
+
+# target to preprocess a source file
+src/biquad_filter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/biquad_filter.cpp.i
+.PHONY : src/biquad_filter.cpp.i
+
+src/biquad_filter.s: src/biquad_filter.cpp.s
+.PHONY : src/biquad_filter.s
+
+# target to generate assembly for a file
+src/biquad_filter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/biquad_filter.cpp.s
+.PHONY : src/biquad_filter.cpp.s
+
+src/confusion_matrix.o: src/confusion_matrix.cpp.o
+.PHONY : src/confusion_matrix.o
+
+# target to build an object file
+src/confusion_matrix.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o
+.PHONY : src/confusion_matrix.cpp.o
+
+src/confusion_matrix.i: src/confusion_matrix.cpp.i
+.PHONY : src/confusion_matrix.i
+
+# target to preprocess a source file
+src/confusion_matrix.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/confusion_matrix.cpp.i
+.PHONY : src/confusion_matrix.cpp.i
+
+src/confusion_matrix.s: src/confusion_matrix.cpp.s
+.PHONY : src/confusion_matrix.s
+
+# target to generate assembly for a file
+src/confusion_matrix.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/confusion_matrix.cpp.s
+.PHONY : src/confusion_matrix.cpp.s
+
+src/ecg_analyzer.o: src/ecg_analyzer.cpp.o
+.PHONY : src/ecg_analyzer.o
+
+# target to build an object file
+src/ecg_analyzer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o
+.PHONY : src/ecg_analyzer.cpp.o
+
+src/ecg_analyzer.i: src/ecg_analyzer.cpp.i
+.PHONY : src/ecg_analyzer.i
+
+# target to preprocess a source file
+src/ecg_analyzer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.i
+.PHONY : src/ecg_analyzer.cpp.i
+
+src/ecg_analyzer.s: src/ecg_analyzer.cpp.s
+.PHONY : src/ecg_analyzer.s
+
+# target to generate assembly for a file
+src/ecg_analyzer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.s
+.PHONY : src/ecg_analyzer.cpp.s
+
+src/feature_extractor.o: src/feature_extractor.cpp.o
+.PHONY : src/feature_extractor.o
+
+# target to build an object file
+src/feature_extractor.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/feature_extractor.cpp.o
+.PHONY : src/feature_extractor.cpp.o
+
+src/feature_extractor.i: src/feature_extractor.cpp.i
+.PHONY : src/feature_extractor.i
+
+# target to preprocess a source file
+src/feature_extractor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/feature_extractor.cpp.i
+.PHONY : src/feature_extractor.cpp.i
+
+src/feature_extractor.s: src/feature_extractor.cpp.s
+.PHONY : src/feature_extractor.s
+
+# target to generate assembly for a file
+src/feature_extractor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/feature_extractor.cpp.s
+.PHONY : src/feature_extractor.cpp.s
+
+src/logistic_regression.o: src/logistic_regression.cpp.o
+.PHONY : src/logistic_regression.o
+
+# target to build an object file
+src/logistic_regression.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/logistic_regression.cpp.o
+.PHONY : src/logistic_regression.cpp.o
+
+src/logistic_regression.i: src/logistic_regression.cpp.i
+.PHONY : src/logistic_regression.i
+
+# target to preprocess a source file
+src/logistic_regression.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/logistic_regression.cpp.i
+.PHONY : src/logistic_regression.cpp.i
+
+src/logistic_regression.s: src/logistic_regression.cpp.s
+.PHONY : src/logistic_regression.s
+
+# target to generate assembly for a file
+src/logistic_regression.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/logistic_regression.cpp.s
+.PHONY : src/logistic_regression.cpp.s
+
+src/record_loader.o: src/record_loader.cpp.o
+.PHONY : src/record_loader.o
+
+# target to build an object file
+src/record_loader.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/record_loader.cpp.o
+.PHONY : src/record_loader.cpp.o
+
+src/record_loader.i: src/record_loader.cpp.i
+.PHONY : src/record_loader.i
+
+# target to preprocess a source file
+src/record_loader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/record_loader.cpp.i
+.PHONY : src/record_loader.cpp.i
+
+src/record_loader.s: src/record_loader.cpp.s
+.PHONY : src/record_loader.s
+
+# target to generate assembly for a file
+src/record_loader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/record_loader.cpp.s
+.PHONY : src/record_loader.cpp.s
+
+src/rpeak_detector.o: src/rpeak_detector.cpp.o
+.PHONY : src/rpeak_detector.o
+
+# target to build an object file
+src/rpeak_detector.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o
+.PHONY : src/rpeak_detector.cpp.o
+
+src/rpeak_detector.i: src/rpeak_detector.cpp.i
+.PHONY : src/rpeak_detector.i
+
+# target to preprocess a source file
+src/rpeak_detector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/rpeak_detector.cpp.i
+.PHONY : src/rpeak_detector.cpp.i
+
+src/rpeak_detector.s: src/rpeak_detector.cpp.s
+.PHONY : src/rpeak_detector.s
+
+# target to generate assembly for a file
+src/rpeak_detector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ecg.dir/build.make CMakeFiles/ecg.dir/src/rpeak_detector.cpp.s
+.PHONY : src/rpeak_detector.cpp.s
 
 src/wfdb.o: src/wfdb.cpp.o
 .PHONY : src/wfdb.o
@@ -206,8 +387,30 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... ecg"
 	@echo "... wfdb"
 	@echo "... wfdb_to_csv"
+	@echo "... src/biquad_filter.o"
+	@echo "... src/biquad_filter.i"
+	@echo "... src/biquad_filter.s"
+	@echo "... src/confusion_matrix.o"
+	@echo "... src/confusion_matrix.i"
+	@echo "... src/confusion_matrix.s"
+	@echo "... src/ecg_analyzer.o"
+	@echo "... src/ecg_analyzer.i"
+	@echo "... src/ecg_analyzer.s"
+	@echo "... src/feature_extractor.o"
+	@echo "... src/feature_extractor.i"
+	@echo "... src/feature_extractor.s"
+	@echo "... src/logistic_regression.o"
+	@echo "... src/logistic_regression.i"
+	@echo "... src/logistic_regression.s"
+	@echo "... src/record_loader.o"
+	@echo "... src/record_loader.i"
+	@echo "... src/record_loader.s"
+	@echo "... src/rpeak_detector.o"
+	@echo "... src/rpeak_detector.i"
+	@echo "... src/rpeak_detector.s"
 	@echo "... src/wfdb.o"
 	@echo "... src/wfdb.i"
 	@echo "... src/wfdb.s"

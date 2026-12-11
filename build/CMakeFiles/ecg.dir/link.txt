@@ -1,0 +1,2 @@
+/usr/bin/ar qc libecg.a CMakeFiles/ecg.dir/src/record_loader.cpp.o CMakeFiles/ecg.dir/src/biquad_filter.cpp.o CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o CMakeFiles/ecg.dir/src/feature_extractor.cpp.o CMakeFiles/ecg.dir/src/logistic_regression.cpp.o CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o
+/usr/bin/ranlib libecg.a

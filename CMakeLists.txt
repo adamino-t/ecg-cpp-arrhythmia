@@ -3,6 +3,7 @@ project(ecg_cpp CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)  # build/compile_commands.json, for VS Code IntelliSense
 set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15")
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
@@ -17,6 +18,22 @@ endif()
 # Reusable WFDB reader (used by every later program in the project)
 add_library(wfdb STATIC src/wfdb.cpp)
 target_include_directories(wfdb PUBLIC include)
+
+# Eigen (header-only linear algebra, used for features and the classifier)
+find_package(Eigen3 REQUIRED NO_MODULE)
+
+# ECG pipeline: loading, filtering, R-peak detection, features, classification
+add_library(ecg STATIC
+  src/record_loader.cpp
+  src/biquad_filter.cpp
+  src/rpeak_detector.cpp
+  src/feature_extractor.cpp
+  src/logistic_regression.cpp
+  src/confusion_matrix.cpp
+  src/ecg_analyzer.cpp
+)
+target_include_directories(ecg PUBLIC include)
+target_link_libraries(ecg PUBLIC Eigen3::Eigen)
 
 # Converter: MIT-BIH records -> CSV
 add_executable(wfdb_to_csv src/wfdb_to_csv.cpp)

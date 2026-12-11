@@ -1,0 +1,56 @@
+[
+{
+  "directory": "/Applications/VsCode/ecg-cpp-arrhythmia/build",
+  "command": "/usr/bin/c++  -I/Applications/VsCode/ecg-cpp-arrhythmia/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -mmacosx-version-min=10.15 -Wall -Wextra -o CMakeFiles/wfdb.dir/src/wfdb.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/wfdb.cpp",
+  "file": "/Applications/VsCode/ecg-cpp-arrhythmia/src/wfdb.cpp",
+  "output": "CMakeFiles/wfdb.dir/src/wfdb.cpp.o"
+},
+{
+  "directory": "/Applications/VsCode/ecg-cpp-arrhythmia/build",
+  "command": "/usr/bin/c++  -I/Applications/VsCode/ecg-cpp-arrhythmia/include -isystem /opt/homebrew/include/eigen3 -O3 -DNDEBUG -std=gnu++17 -arch arm64 -mmacosx-version-min=10.15 -Wall -Wextra -o CMakeFiles/ecg.dir/src/record_loader.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/record_loader.cpp",
+  "file": "/Applications/VsCode/ecg-cpp-arrhythmia/src/record_loader.cpp",
+  "output": "CMakeFiles/ecg.dir/src/record_loader.cpp.o"
+},
+{
+  "directory": "/Applications/VsCode/ecg-cpp-arrhythmia/build",
+  "command": "/usr/bin/c++  -I/Applications/VsCode/ecg-cpp-arrhythmia/include -isystem /opt/homebrew/include/eigen3 -O3 -DNDEBUG -std=gnu++17 -arch arm64 -mmacosx-version-min=10.15 -Wall -Wextra -o CMakeFiles/ecg.dir/src/biquad_filter.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/biquad_filter.cpp",
+  "file": "/Applications/VsCode/ecg-cpp-arrhythmia/src/biquad_filter.cpp",
+  "output": "CMakeFiles/ecg.dir/src/biquad_filter.cpp.o"
+},
+{
+  "directory": "/Applications/VsCode/ecg-cpp-arrhythmia/build",
+  "command": "/usr/bin/c++  -I/Applications/VsCode/ecg-cpp-arrhythmia/include -isystem /opt/homebrew/include/eigen3 -O3 -DNDEBUG -std=gnu++17 -arch arm64 -mmacosx-version-min=10.15 -Wall -Wextra -o CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/rpeak_detector.cpp",
+  "file": "/Applications/VsCode/ecg-cpp-arrhythmia/src/rpeak_detector.cpp",
+  "output": "CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o"
+},
+{
+  "directory": "/Applications/VsCode/ecg-cpp-arrhythmia/build",
+  "command": "/usr/bin/c++  -I/Applications/VsCode/ecg-cpp-arrhythmia/include -isystem /opt/homebrew/include/eigen3 -O3 -DNDEBUG -std=gnu++17 -arch arm64 -mmacosx-version-min=10.15 -Wall -Wextra -o CMakeFiles/ecg.dir/src/feature_extractor.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/feature_extractor.cpp",
+  "file": "/Applications/VsCode/ecg-cpp-arrhythmia/src/feature_extractor.cpp",
+  "output": "CMakeFiles/ecg.dir/src/feature_extractor.cpp.o"
+},
+{
+  "directory": "/Applications/VsCode/ecg-cpp-arrhythmia/build",
+  "command": "/usr/bin/c++  -I/Applications/VsCode/ecg-cpp-arrhythmia/include -isystem /opt/homebrew/include/eigen3 -O3 -DNDEBUG -std=gnu++17 -arch arm64 -mmacosx-version-min=10.15 -Wall -Wextra -o CMakeFiles/ecg.dir/src/logistic_regression.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/logistic_regression.cpp",
+  "file": "/Applications/VsCode/ecg-cpp-arrhythmia/src/logistic_regression.cpp",
+  "output": "CMakeFiles/ecg.dir/src/logistic_regression.cpp.o"
+},
+{
+  "directory": "/Applications/VsCode/ecg-cpp-arrhythmia/build",
+  "command": "/usr/bin/c++  -I/Applications/VsCode/ecg-cpp-arrhythmia/include -isystem /opt/homebrew/include/eigen3 -O3 -DNDEBUG -std=gnu++17 -arch arm64 -mmacosx-version-min=10.15 -Wall -Wextra -o CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/confusion_matrix.cpp",
+  "file": "/Applications/VsCode/ecg-cpp-arrhythmia/src/confusion_matrix.cpp",
+  "output": "CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o"
+},
+{
+  "directory": "/Applications/VsCode/ecg-cpp-arrhythmia/build",
+  "command": "/usr/bin/c++  -I/Applications/VsCode/ecg-cpp-arrhythmia/include -isystem /opt/homebrew/include/eigen3 -O3 -DNDEBUG -std=gnu++17 -arch arm64 -mmacosx-version-min=10.15 -Wall -Wextra -o CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/ecg_analyzer.cpp",
+  "file": "/Applications/VsCode/ecg-cpp-arrhythmia/src/ecg_analyzer.cpp",
+  "output": "CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o"
+},
+{
+  "directory": "/Applications/VsCode/ecg-cpp-arrhythmia/build",
+  "command": "/usr/bin/c++  -I/Applications/VsCode/ecg-cpp-arrhythmia/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -mmacosx-version-min=10.15 -Wall -Wextra -o CMakeFiles/wfdb_to_csv.dir/src/wfdb_to_csv.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/wfdb_to_csv.cpp",
+  "file": "/Applications/VsCode/ecg-cpp-arrhythmia/src/wfdb_to_csv.cpp",
+  "output": "CMakeFiles/wfdb_to_csv.dir/src/wfdb_to_csv.cpp.o"
+}
+]
