@@ -5,6 +5,9 @@
 
 namespace ecg {
 
+/*compares the detected peaks against the annotated beats. 
+A detection counts as a match if it falls within ±150 ms of an annotation. 
+It reports sensitivity and PPV, your first real result.*/
 class DetectionScorer {
     private:
         std::size_t tolerance_;                 //Match window in samples (54 at 360 Hz)

@@ -2,22 +2,13 @@
 #include <cstddef>
 #include <vector>
 #include "ecg/types.hpp"
-#include "ecg/biquad_filter.hpp"
-#include "ecg/rpeak_detector.hpp"
-#include "ecg/beat_segmenter.hpp"
-#include "ecg/feature_extractor.hpp"
-#include "ecg/logistic_regression.hpp"
+#include "ecg/ecg_model.hpp"
 
 namespace ecg {
-
+/*the orchestrator. It owns one ECGModel and runs its steps in order. It has no algorithm code of its own.*/
 class ECGAnalyzer {
     private:
-        double fs_;                         //Sampling rate
-        std::vector<BiquadFilter> filters_; //The bandpass and notch chain
-        RPeakDetector detector_;
-        BeatSegmenter segmenter_;
-        FeatureExtractor features_;
-        LogisticRegression model_;
+        ECGModel model_;    //Filters, R-peak detector, segmenter, features and classifier
     public:
         explicit ECGAnalyzer(double fs);                              //Builds the default pipeline
         std::vector<double> preprocess(const ECGRecord& rec);         //Runs the filter chain

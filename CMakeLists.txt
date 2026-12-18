@@ -22,15 +22,13 @@ target_include_directories(wfdb PUBLIC include)
 # Eigen (header-only linear algebra, used for features and the classifier)
 find_package(Eigen3 REQUIRED NO_MODULE)
 
-# ECG pipeline: loading, filtering, R-peak detection, features, classification
+# ECG pipeline: loading (RecordLoader), the model (ECGModel), the orchestrator (ECGAnalyzer), scoring
 add_library(ecg STATIC
   src/record_loader.cpp
-  src/biquad_filter.cpp
-  src/rpeak_detector.cpp
-  src/feature_extractor.cpp
-  src/logistic_regression.cpp
-  src/confusion_matrix.cpp
+  src/ecg_model.cpp
   src/ecg_analyzer.cpp
+  src/detection_scorer.cpp
+  src/confusion_matrix.cpp
 )
 target_include_directories(ecg PUBLIC include)
 target_link_libraries(ecg PUBLIC Eigen3::Eigen)

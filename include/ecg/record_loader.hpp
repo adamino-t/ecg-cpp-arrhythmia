@@ -6,6 +6,9 @@
 
 namespace ecg {
 
+/*the only code that touches the CSV files. 
+It reads a record from disk, checks that every annotation index falls inside the signal, 
+and writes CSVs for plotting.*/
 class RecordLoader {
 public:
     explicit RecordLoader(std::filesystem::path dataDir);

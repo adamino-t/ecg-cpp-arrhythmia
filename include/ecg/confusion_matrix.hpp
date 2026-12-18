@@ -5,7 +5,8 @@
 #include "ecg/types.hpp"
 
 namespace ecg {
-
+/*counts actual vs. predicted labels and gives per-class recall and precision. 
+Accuracy alone would mislead you here, because over 80% of the beats are N.*/
 class ConfusionMatrix {
     private:
         static constexpr std::size_t kNumClasses = 5;  //N, S, V, F, Q

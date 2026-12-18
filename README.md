@@ -13,7 +13,7 @@ The diagrams below are kept in step with the headers in `include/`. Types are wr
 
 ### Pipeline (`namespace ecg`)
 
-`ECGAnalyzer` owns every stage of the pipeline. The plain data types in `types.hpp` (`ECGRecord`, `Beat`, `BeatResult`, ...) are what flow between the stages.
+`ECGAnalyzer` owns one `ECGModel` and calls its steps in order. `ECGModel` holds every stage of the pipeline in one class: the biquad filter chain (5 Hz highpass, 15 Hz lowpass, 60 Hz notch), Pan-Tompkins R-peak detection, beat segmentation, feature extraction (RR intervals + PCA of the waveform) and a one-vs-rest logistic regression over the five AAMI classes. `RecordLoader`, `DetectionScorer` and `ConfusionMatrix` sit outside the model: they load the data and score the results. The plain data types in `types.hpp` (`ECGRecord`, `Beat`, `BeatResult`, ...) are what flow between the stages.
 
 ```mermaid
 classDiagram
@@ -70,78 +70,66 @@ classDiagram
         -readAnnotations(path file) vector~Annotation~
     }
 
-    class BiquadFilter {
-        -double b0_, b1_, b2_
-        -double a1_, a2_
-        -double x1_, x2_
-        -double y1_, y2_
-        +BiquadFilter(double b0, double b1, double b2, double a1, double a2)
-        +lowpass(double fc, double fs)$ BiquadFilter
-        +highpass(double fc, double fs)$ BiquadFilter
-        +notch(double f0, double fs, double Q)$ BiquadFilter
-        +process(double x) double
-        +processAll(vector~double~ x) vector~double~
-        +reset()
-    }
-
-    class RPeakDetector {
+    class ECGModel {
+        -vector~Biquad~ filters_
         -double fs_
         -size_t integrationWindow_
         -size_t refractory_
         -double signalLevel_, noiseLevel_
         -double threshold_
         -size_t lastPeak_
-        +RPeakDetector(double fs)
-        +detect(vector~double~ filtered) vector~size_t~
-        +reset()
-        -derivative(vector~double~ x) vector~double~
-        -square(vector~double~ x)$ vector~double~
-        -movingIntegrate(vector~double~ x) vector~double~
-    }
-
-    class BeatSegmenter {
-        -double fs_
+        -double rrAverage_
         -size_t before_, after_
         -size_t matchTolerance_
-        +BeatSegmenter(double fs, size_t before, size_t after)
-        +segment(ECGRecord rec, vector~size_t~ peaks) vector~Beat~
-    }
-
-    class FeatureExtractor {
         -bool usePCA_
         -int nComponents_
+        -int downsample_
         -bool pcaFitted_
-        -VectorXd mean_
+        -VectorXd pcaMean_
         -MatrixXd components_
-        +FeatureExtractor(bool usePCA, int nComponents)
-        +fit(vector~Beat~ beats, vector~ECGRecord~ records)
-        +extract(Beat beat, ECGRecord rec) VectorXd
-        +extractAll(vector~Beat~ beats, vector~ECGRecord~ records) MatrixXd
-        +dimension() int
-    }
-
-    class LogisticRegression {
-        -VectorXd weights_
-        -double bias_
+        -int kNumClasses = 5$
+        -MatrixXd weights_
+        -VectorXd bias_
         -double learningRate_
         -int epochs_
         -VectorXd featMean_, featStd_
         -bool trained_
-        +LogisticRegression(double learningRate, int epochs)
-        +fit(MatrixXd X, vector~int~ y)
-        +predictProba(VectorXd x) double
-        +predict(VectorXd x, double threshold) int
+        +ECGModel(double fs, bool usePCA, int nComponents, double learningRate, int epochs)
+        +filter(vector~double~ x) vector~double~
+        +detectPeaks(vector~double~ filtered) vector~size_t~
+        +segment(ECGRecord rec, vector~size_t~ peaks) vector~Beat~
+        +fitFeatures(vector~Beat~ beats, vector~ECGRecord~ records)
+        +extractFeatures(Beat beat, ECGRecord rec, double averageRR) VectorXd
+        +extractAllFeatures(vector~Beat~ beats, vector~ECGRecord~ records) MatrixXd
+        +featureDimension() int
+        +fitClassifier(MatrixXd X, vector~BeatClass~ y)
+        +predictProba(VectorXd x) VectorXd
+        +predict(VectorXd x) BeatClass
         +isTrained() bool
+        -lowpass(double fc, double fs)$ Biquad
+        -highpass(double fc, double fs)$ Biquad
+        -notch(double f0, double fs, double Q)$ Biquad
+        -processSample(Biquad f, double x)$ double
+        -derivative(vector~double~ x) vector~double~
+        -square(vector~double~ x)$ vector~double~
+        -movingIntegrate(vector~double~ x) vector~double~
+        -resetDetector()
+        -isBeatSymbol(char symbol)$ bool
+        -symbolToClass(char symbol)$ BeatClass
+        -waveform(Beat beat, ECGRecord rec) VectorXd
         -sigmoid(double z)$ double
     }
 
+    class Biquad {
+        <<struct>>
+        +double b0, b1, b2
+        +double a1, a2
+        +double x1, x2
+        +double y1, y2
+    }
+
     class ECGAnalyzer {
-        -double fs_
-        -vector~BiquadFilter~ filters_
-        -RPeakDetector detector_
-        -BeatSegmenter segmenter_
-        -FeatureExtractor features_
-        -LogisticRegression model_
+        -ECGModel model_
         +ECGAnalyzer(double fs)
         +preprocess(ECGRecord rec) vector~double~
         +detectPeaks(ECGRecord rec) vector~size_t~
@@ -169,12 +157,9 @@ classDiagram
         +print(ostream os)
     }
 
-    %% Composition: ECGAnalyzer owns the pipeline stages
-    ECGAnalyzer *-- "1..*" BiquadFilter : filters_
-    ECGAnalyzer *-- "1" RPeakDetector : detector_
-    ECGAnalyzer *-- "1" BeatSegmenter : segmenter_
-    ECGAnalyzer *-- "1" FeatureExtractor : features_
-    ECGAnalyzer *-- "1" LogisticRegression : model_
+    %% Composition: ECGAnalyzer owns the model, the model owns its filter sections
+    ECGAnalyzer *-- "1" ECGModel : model_
+    ECGModel *-- "1..*" Biquad : filters_
 
     %% Composition / association between data types
     ECGRecord *-- "0..*" Annotation : annotations
@@ -185,10 +170,9 @@ classDiagram
     RecordLoader ..> ECGRecord : creates
     ECGAnalyzer ..> ECGRecord : uses
     ECGAnalyzer ..> BeatResult : creates
-    BeatSegmenter ..> ECGRecord : uses
-    BeatSegmenter ..> Beat : creates
-    FeatureExtractor ..> Beat : uses
-    FeatureExtractor ..> ECGRecord : uses
+    ECGModel ..> ECGRecord : uses
+    ECGModel ..> Beat : creates
+    ECGModel ..> BeatClass : predicts
     DetectionScorer ..> Annotation : uses
     ConfusionMatrix ..> BeatResult : uses
     ConfusionMatrix ..> BeatClass : uses
