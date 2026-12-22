@@ -275,6 +275,18 @@ bool ECGModel::pushSample(double x, std::size_t& rPeak) {
     return true;
 }
 
+double ECGModel::heartRate(const std::vector<std::size_t>& peaks, double fs) {
+    if (peaks.size() < 2) return 0.0;                   // No intervals to average
+
+    double sum = 0.0;
+    for (std::size_t i = 1; i < peaks.size(); ++i) {
+        sum += static_cast<double>(peaks[i] - peaks[i - 1]);   // One RR interval, in samples
+    }
+    double averageRR = sum / static_cast<double>(peaks.size() - 1);  // n peaks -> n-1 intervals
+
+    return 60.0 * fs / averageRR;
+}
+
 std::size_t ECGModel::streamStateBytes() const {
     std::size_t bytes = filters_.size() * 4 * sizeof(double)                      //Biquad histories
                       + (filtRing_.size() + sqRing_.size()) * sizeof(double)       //Ring buffers

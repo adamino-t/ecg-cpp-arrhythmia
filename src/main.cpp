@@ -108,8 +108,17 @@ int main(int argc, char** argv) {
     ecg::ConfusionMatrix cm;
     for (const std::string& id : ds2) {
         ecg::ECGRecord rec = loader.load(id);
-        scorer.score(analyzer.detectPeaks(rec), rec.annotations);
+        std::vector<std::size_t> peaks = analyzer.detectPeaks(rec);
+        scorer.score(peaks, rec.annotations);
         cm.addAll(analyzer.analyze(rec));
+        const std::string beatSymbols = "NLRBAaJSVrFejnE/fQ";
+        std::vector<std::size_t> truePeaks;
+        for (const ecg::Annotation& a : rec.annotations)
+            if (beatSymbols.find(a.symbol) != std::string::npos)
+                truePeaks.push_back(a.sample);
+
+        std::cout << id << ": detected " << ecg::ECGModel::heartRate(peaks, rec.fs)
+            << " BPM, annotated " << ecg::ECGModel::heartRate(truePeaks, rec.fs) << " BPM\n";
     }
     auto t2 = std::chrono::steady_clock::now();
 

@@ -108,6 +108,7 @@ class ECGModel {
         void startStream();                             //Resets the filters and the detector for a new live stream
         bool pushSample(double x, std::size_t& rPeak);  //One raw sample in. True when a beat was just confirmed (its R-peak in rPeak)
         std::size_t streamStateBytes() const;           //Memory held by the stream state right now
+        static double heartRate(const std::vector<std::size_t>& peaks, double fs);  //give the heartrate for each record in BPM
 
         // 3) Segmentation
         std::vector<Beat> segment(const ECGRecord& rec, const std::vector<std::size_t>& peaks) const; //Builds the beats
