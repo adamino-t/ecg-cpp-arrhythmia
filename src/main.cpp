@@ -4,7 +4,9 @@
 #include "ecg/confusion_matrix.hpp"
 #include <algorithm>
 #include <chrono>
+#include <iomanip>
 #include <iostream>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -117,8 +119,14 @@ int main(int argc, char** argv) {
             if (beatSymbols.find(a.symbol) != std::string::npos)
                 truePeaks.push_back(a.sample);
 
-        std::cout << id << ": detected " << ecg::ECGModel::heartRate(peaks, rec.fs)
-            << " BPM, annotated " << ecg::ECGModel::heartRate(truePeaks, rec.fs) << " BPM\n";
+        auto hrv = [&](const std::vector<std::size_t>& p) {
+            std::ostringstream os;
+            os << std::fixed << std::setprecision(1) << ecg::ECGModel::heartRate(p, rec.fs) << " BPM, "
+               << std::setprecision(0) << "SDNN " << ecg::ECGModel::sdnn(p, rec.fs) << " ms, "
+               << "RMSSD " << ecg::ECGModel::rmssd(p, rec.fs) << " ms";
+            return os.str();
+        };
+        std::cout << id << ": " << hrv(peaks) << " (annotated: " << hrv(truePeaks) << ")\n";
     }
     auto t2 = std::chrono::steady_clock::now();
 

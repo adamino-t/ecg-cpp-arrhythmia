@@ -287,6 +287,35 @@ double ECGModel::heartRate(const std::vector<std::size_t>& peaks, double fs) {
     return 60.0 * fs / averageRR;
 }
 
+double ECGModel::sdnn(const std::vector<std::size_t>& peaks, double fs) {
+    if (peaks.size() < 2) return 0.0;                   // No intervals
+
+    const double n = static_cast<double>(peaks.size() - 1);    // Number of RR intervals
+    double sum = 0.0;
+    for (std::size_t i = 1; i < peaks.size(); ++i)
+        sum += 1000.0 * static_cast<double>(peaks[i] - peaks[i - 1]) / fs;   // RR in ms
+    const double mean = sum / n;
+
+    double sq = 0.0;
+    for (std::size_t i = 1; i < peaks.size(); ++i) {
+        double rr = 1000.0 * static_cast<double>(peaks[i] - peaks[i - 1]) / fs;
+        sq += (rr - mean) * (rr - mean);
+    }
+    return std::sqrt(sq / n);
+}
+
+double ECGModel::rmssd(const std::vector<std::size_t>& peaks, double fs) {
+    if (peaks.size() < 3) return 0.0;                   // Need 2 intervals for one difference
+
+    double sum = 0.0;
+    for (std::size_t i = 2; i < peaks.size(); ++i) {
+        double rr1 = 1000.0 * static_cast<double>(peaks[i - 1] - peaks[i - 2]) / fs;
+        double rr2 = 1000.0 * static_cast<double>(peaks[i] - peaks[i - 1]) / fs;
+        sum += (rr2 - rr1) * (rr2 - rr1);
+    }
+    return std::sqrt(sum / static_cast<double>(peaks.size() - 2));   // n peaks -> n-2 differences
+}
+
 std::size_t ECGModel::streamStateBytes() const {
     std::size_t bytes = filters_.size() * 4 * sizeof(double)                      //Biquad histories
                       + (filtRing_.size() + sqRing_.size()) * sizeof(double)       //Ring buffers
