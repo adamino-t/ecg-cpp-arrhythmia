@@ -1,5 +1,6 @@
 #pragma once
 #include <cstddef>
+#include <deque>
 #include <vector>
 #include <Eigen/Dense>
 #include "ecg/types.hpp"
@@ -45,6 +46,28 @@ class ECGModel {
         std::vector<double> movingIntegrate(const std::vector<double>& x) const;
         void resetDetector();                           //Reinitializes the thresholds for a new record
 
+        //Streaming (startStream / pushSample): the same detector, one sample at a time.
+        //Every stage only needs a short window of the past, kept in ring buffers indexed with n % size.
+        struct Candidate { std::size_t i; double value; std::size_t r; };  //A local maximum of the MWI and its R-peak
+        std::size_t n_ = 0;                         //Absolute index of the next sample
+        std::vector<double> filtRing_;              //Last integrationWindow_ + 2 filtered samples (derivative and R lookback)
+        std::vector<double> sqRing_;                //Last integrationWindow_ squared derivatives (moving integration)
+        double mwiSum_ = 0.0;                       //Running sum over sqRing_
+        double mwi1_ = 0.0, mwi2_ = 0.0;            //MWI at n-1 and n-2: a point is a peak only once the next one is seen
+        bool learning_ = true;                      //True for the first 2 seconds
+        std::size_t learnLength_ = 0;               //2 seconds in samples
+        double learnMax_ = 0.0, learnSum_ = 0.0;    //Learning-phase totals, same as detectPeaks()
+        std::vector<Candidate> learnCandidates_;    //Local maxima seen while learning, replayed once the levels are known
+        bool havePeak_ = false;                     //At least one beat accepted (batch: !peaks.empty())
+        std::size_t lastR_ = 0;                     //Last reported R-peak (batch: peaks.back())
+        double bestNoise_ = 0.0;                    //Biggest rejected hump since the last beat, for search-back
+        std::size_t bestNoiseIndex_ = 0, bestNoiseR_ = 0;
+        std::deque<std::size_t> pending_;           //Confirmed beats not yet returned (the replay can confirm several at once)
+
+        std::size_t findR(std::size_t i) const;     //Largest |filtered| in the window ending at i (needs filtRing_)
+        void acceptBeat(std::size_t i, std::size_t r, double value, double weight); //Updates the levels (numbers only)
+        void decide(std::size_t i, double value, std::size_t r);  //One local maximum through the threshold logic
+
         // ---------------------------------------------------------------- 3) Segmentation
         std::size_t before_, after_;    //Window size in samples (90 before / 144 after, ~250/400 ms)
         std::size_t matchTolerance_;    //How far a peak can be from an annotation and still take its label
@@ -82,6 +105,9 @@ class ECGModel {
 
         // 2) R-peak detection
         std::vector<std::size_t> detectPeaks(const std::vector<double>& filtered); //Returns the R-peak indices
+        void startStream();                             //Resets the filters and the detector for a new live stream
+        bool pushSample(double x, std::size_t& rPeak);  //One raw sample in. True when a beat was just confirmed (its R-peak in rPeak)
+        std::size_t streamStateBytes() const;           //Memory held by the stream state right now
 
         // 3) Segmentation
         std::vector<Beat> segment(const ECGRecord& rec, const std::vector<std::size_t>& peaks) const; //Builds the beats

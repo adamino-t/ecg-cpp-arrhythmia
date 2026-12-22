@@ -36,3 +36,7 @@ target_link_libraries(ecg PUBLIC Eigen3::Eigen)
 # Converter: MIT-BIH records -> CSV
 add_executable(wfdb_to_csv src/wfdb_to_csv.cpp)
 target_link_libraries(wfdb_to_csv PRIVATE wfdb)
+
+# Batch run: train on DS1, test on DS2
+add_executable(ecg_main src/main.cpp)
+target_link_libraries(ecg_main PRIVATE ecg)

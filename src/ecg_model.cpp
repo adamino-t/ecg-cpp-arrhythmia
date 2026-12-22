@@ -161,6 +161,129 @@ std::vector<std::size_t> ECGModel::detectPeaks(const std::vector<double>& filter
     return peaks;
 }
 
+// -------------------------------------------------------------------- Streaming
+// The same detector as detectPeaks(), fed one sample at a time. Every formula and every comparison
+// is the one above, in the same order, so the R-peaks come out identical to the batch ones.
+//Feature 2: Streaming Mode
+void ECGModel::startStream() {
+    for (Biquad& f : filters_) f.x1 = f.x2 = f.y1 = f.y2 = 0.0;
+    resetDetector();
+    n_ = 0;
+    filtRing_.assign(std::max<std::size_t>(integrationWindow_ + 2, 5), 0.0);   //x[n-W-1..n] covers both uses
+    sqRing_.assign(integrationWindow_, 0.0);
+    mwiSum_ = mwi1_ = mwi2_ = 0.0;
+    learning_ = true;
+    learnLength_ = static_cast<std::size_t>(2.0 * fs_);
+    learnMax_ = learnSum_ = 0.0;
+    learnCandidates_.clear();
+    havePeak_ = false;
+    lastR_ = 0;
+    bestNoise_ = 0.0;
+    bestNoiseIndex_ = bestNoiseR_ = 0;
+    pending_.clear();
+}
+
+//The accept() lookback of detectPeaks(): the largest |filtered| between i - W and i. Must run while
+//that window is still in filtRing_, i.e. when sample i + 1 arrives.
+std::size_t ECGModel::findR(std::size_t i) const {
+    const std::size_t L = filtRing_.size();
+    std::size_t from = i >= integrationWindow_ ? i - integrationWindow_ : 0;
+    std::size_t r = from;
+    for (std::size_t k = from; k <= i; ++k)
+        if (std::abs(filtRing_[k % L]) > std::abs(filtRing_[r % L])) r = k;
+    return r;
+}
+
+//The bookkeeping half of accept(): R is already known, so this needs no signal at all
+void ECGModel::acceptBeat(std::size_t i, std::size_t r, double value, double weight) {
+    if (havePeak_) {
+        double rr = static_cast<double>(i - lastPeak_);
+        rrAverage_ = rrAverage_ == 0.0 ? rr : 0.875 * rrAverage_ + 0.125 * rr;
+    }
+    if (!havePeak_ || r > lastR_) { pending_.push_back(r); lastR_ = r; havePeak_ = true; }
+    lastPeak_ = i;
+    signalLevel_ = weight * value + (1.0 - weight) * signalLevel_;
+}
+
+//The body of the detectPeaks() scan loop, for one local maximum at index i
+void ECGModel::decide(std::size_t i, double value, std::size_t r) {
+    bool tooClose = havePeak_ && i < lastPeak_ + refractory_;
+    if (value > threshold_ && !tooClose) {
+        acceptBeat(i, r, value, 0.125);
+        bestNoise_ = 0.0;
+    } else {
+        noiseLevel_ = 0.125 * value + 0.875 * noiseLevel_;
+        //Remember where this hump's R-peak is now: by search-back time its window is long gone from the buffer
+        if (!tooClose && value > bestNoise_) { bestNoise_ = value; bestNoiseIndex_ = i; bestNoiseR_ = r; }
+    }
+    if (havePeak_ && rrAverage_ > 0.0 && static_cast<double>(i - lastPeak_) > 1.66 * rrAverage_
+        && bestNoise_ > 0.5 * threshold_) {
+        acceptBeat(bestNoiseIndex_, bestNoiseR_, bestNoise_, 0.25);
+        bestNoise_ = 0.0;
+    }
+    threshold_ = noiseLevel_ + 0.25 * (signalLevel_ - noiseLevel_);
+}
+
+bool ECGModel::pushSample(double x, std::size_t& rPeak) {
+    const std::size_t n = n_++;
+    const std::size_t L = filtRing_.size(), W = integrationWindow_;
+
+    //1) Filter: the biquads already keep their own history
+    double y = x;
+    for (Biquad& f : filters_) y = processSample(f, y);
+    filtRing_[n % L] = y;
+
+    //2) Derivative (zero for the first 4 samples, like the batch version)
+    double d = 0.0;
+    if (n >= 4)
+        d = (2.0 * y + filtRing_[(n - 1) % L] - filtRing_[(n - 3) % L] - 2.0 * filtRing_[(n - 4) % L]) * fs_ / 8.0;
+
+    //3) Square, 4) moving integration: add the new value, subtract the one W samples back
+    double s = d * d;
+    double old = sqRing_[n % W];   //x[n - W], about to be overwritten
+    mwiSum_ += s;
+    if (n >= W) mwiSum_ -= old;
+    sqRing_[n % W] = s;
+    double m = mwiSum_ / static_cast<double>(W);
+
+    if (n < learnLength_) { learnMax_ = std::max(learnMax_, m); learnSum_ += m; }
+
+    //5) Peak check, one sample late: now that mwi[n] is known, decide about i = n - 1
+    if (n >= 2 && mwi1_ > mwi2_ && mwi1_ >= m) {
+        std::size_t i = n - 1;
+        std::size_t r = findR(i);
+        if (learning_) learnCandidates_.push_back({i, mwi1_, r});
+        else decide(i, mwi1_, r);
+    }
+    mwi2_ = mwi1_;
+    mwi1_ = m;
+
+    //End of the learning phase: set the starting levels as detectPeaks() does, then replay what was seen
+    if (learning_ && n + 1 == learnLength_) {
+        signalLevel_ = learnMax_ / 3.0;
+        noiseLevel_ = learnSum_ / static_cast<double>(learnLength_) / 2.0;
+        threshold_ = noiseLevel_ + 0.25 * (signalLevel_ - noiseLevel_);
+        for (const Candidate& c : learnCandidates_) decide(c.i, c.value, c.r);
+        learnCandidates_.clear();
+        learnCandidates_.shrink_to_fit();
+        learning_ = false;
+    }
+
+    if (pending_.empty()) return false;
+    rPeak = pending_.front();
+    pending_.pop_front();
+    return true;
+}
+
+std::size_t ECGModel::streamStateBytes() const {
+    std::size_t bytes = filters_.size() * 4 * sizeof(double)                      //Biquad histories
+                      + (filtRing_.size() + sqRing_.size()) * sizeof(double)       //Ring buffers
+                      + learnCandidates_.capacity() * sizeof(Candidate)            //Only during learning
+                      + pending_.size() * sizeof(std::size_t);
+    bytes += 10 * sizeof(double) + 6 * sizeof(std::size_t) + 2 * sizeof(bool);   //Scalars (levels, sums, indices)
+    return bytes;
+}
+
 // ==================================================================== 3) Segmentation
 
 bool ECGModel::isBeatSymbol(char s) {

@@ -13,6 +13,12 @@ std::vector<std::size_t> ECGAnalyzer::detectPeaks(const ECGRecord& rec) {
     return model_.detectPeaks(preprocess(rec));
 }
 
+void ECGAnalyzer::startStream() { model_.startStream(); }
+
+bool ECGAnalyzer::pushSample(double x, std::size_t& rPeak) { return model_.pushSample(x, rPeak); }
+
+std::size_t ECGAnalyzer::streamStateBytes() const { return model_.streamStateBytes(); }
+
 void ECGAnalyzer::train(const std::vector<ECGRecord>& trainRecords) {
     //1) Detect and segment the beats of every training record
     std::vector<Beat> beats;

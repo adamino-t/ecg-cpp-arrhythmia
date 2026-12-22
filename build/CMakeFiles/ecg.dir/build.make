@@ -86,80 +86,24 @@ CMakeFiles/ecg.dir/src/record_loader.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ecg.dir/src/record_loader.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Applications/VsCode/ecg-cpp-arrhythmia/src/record_loader.cpp -o CMakeFiles/ecg.dir/src/record_loader.cpp.s
 
-CMakeFiles/ecg.dir/src/biquad_filter.cpp.o: CMakeFiles/ecg.dir/flags.make
-CMakeFiles/ecg.dir/src/biquad_filter.cpp.o: /Applications/VsCode/ecg-cpp-arrhythmia/src/biquad_filter.cpp
-CMakeFiles/ecg.dir/src/biquad_filter.cpp.o: CMakeFiles/ecg.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/ecg.dir/src/biquad_filter.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ecg.dir/src/biquad_filter.cpp.o -MF CMakeFiles/ecg.dir/src/biquad_filter.cpp.o.d -o CMakeFiles/ecg.dir/src/biquad_filter.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/biquad_filter.cpp
+CMakeFiles/ecg.dir/src/ecg_model.cpp.o: CMakeFiles/ecg.dir/flags.make
+CMakeFiles/ecg.dir/src/ecg_model.cpp.o: /Applications/VsCode/ecg-cpp-arrhythmia/src/ecg_model.cpp
+CMakeFiles/ecg.dir/src/ecg_model.cpp.o: CMakeFiles/ecg.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/ecg.dir/src/ecg_model.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ecg.dir/src/ecg_model.cpp.o -MF CMakeFiles/ecg.dir/src/ecg_model.cpp.o.d -o CMakeFiles/ecg.dir/src/ecg_model.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/ecg_model.cpp
 
-CMakeFiles/ecg.dir/src/biquad_filter.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ecg.dir/src/biquad_filter.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Applications/VsCode/ecg-cpp-arrhythmia/src/biquad_filter.cpp > CMakeFiles/ecg.dir/src/biquad_filter.cpp.i
+CMakeFiles/ecg.dir/src/ecg_model.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ecg.dir/src/ecg_model.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Applications/VsCode/ecg-cpp-arrhythmia/src/ecg_model.cpp > CMakeFiles/ecg.dir/src/ecg_model.cpp.i
 
-CMakeFiles/ecg.dir/src/biquad_filter.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ecg.dir/src/biquad_filter.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Applications/VsCode/ecg-cpp-arrhythmia/src/biquad_filter.cpp -o CMakeFiles/ecg.dir/src/biquad_filter.cpp.s
-
-CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o: CMakeFiles/ecg.dir/flags.make
-CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o: /Applications/VsCode/ecg-cpp-arrhythmia/src/rpeak_detector.cpp
-CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o: CMakeFiles/ecg.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o -MF CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o.d -o CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/rpeak_detector.cpp
-
-CMakeFiles/ecg.dir/src/rpeak_detector.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ecg.dir/src/rpeak_detector.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Applications/VsCode/ecg-cpp-arrhythmia/src/rpeak_detector.cpp > CMakeFiles/ecg.dir/src/rpeak_detector.cpp.i
-
-CMakeFiles/ecg.dir/src/rpeak_detector.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ecg.dir/src/rpeak_detector.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Applications/VsCode/ecg-cpp-arrhythmia/src/rpeak_detector.cpp -o CMakeFiles/ecg.dir/src/rpeak_detector.cpp.s
-
-CMakeFiles/ecg.dir/src/feature_extractor.cpp.o: CMakeFiles/ecg.dir/flags.make
-CMakeFiles/ecg.dir/src/feature_extractor.cpp.o: /Applications/VsCode/ecg-cpp-arrhythmia/src/feature_extractor.cpp
-CMakeFiles/ecg.dir/src/feature_extractor.cpp.o: CMakeFiles/ecg.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ecg.dir/src/feature_extractor.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ecg.dir/src/feature_extractor.cpp.o -MF CMakeFiles/ecg.dir/src/feature_extractor.cpp.o.d -o CMakeFiles/ecg.dir/src/feature_extractor.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/feature_extractor.cpp
-
-CMakeFiles/ecg.dir/src/feature_extractor.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ecg.dir/src/feature_extractor.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Applications/VsCode/ecg-cpp-arrhythmia/src/feature_extractor.cpp > CMakeFiles/ecg.dir/src/feature_extractor.cpp.i
-
-CMakeFiles/ecg.dir/src/feature_extractor.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ecg.dir/src/feature_extractor.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Applications/VsCode/ecg-cpp-arrhythmia/src/feature_extractor.cpp -o CMakeFiles/ecg.dir/src/feature_extractor.cpp.s
-
-CMakeFiles/ecg.dir/src/logistic_regression.cpp.o: CMakeFiles/ecg.dir/flags.make
-CMakeFiles/ecg.dir/src/logistic_regression.cpp.o: /Applications/VsCode/ecg-cpp-arrhythmia/src/logistic_regression.cpp
-CMakeFiles/ecg.dir/src/logistic_regression.cpp.o: CMakeFiles/ecg.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/ecg.dir/src/logistic_regression.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ecg.dir/src/logistic_regression.cpp.o -MF CMakeFiles/ecg.dir/src/logistic_regression.cpp.o.d -o CMakeFiles/ecg.dir/src/logistic_regression.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/logistic_regression.cpp
-
-CMakeFiles/ecg.dir/src/logistic_regression.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ecg.dir/src/logistic_regression.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Applications/VsCode/ecg-cpp-arrhythmia/src/logistic_regression.cpp > CMakeFiles/ecg.dir/src/logistic_regression.cpp.i
-
-CMakeFiles/ecg.dir/src/logistic_regression.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ecg.dir/src/logistic_regression.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Applications/VsCode/ecg-cpp-arrhythmia/src/logistic_regression.cpp -o CMakeFiles/ecg.dir/src/logistic_regression.cpp.s
-
-CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o: CMakeFiles/ecg.dir/flags.make
-CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o: /Applications/VsCode/ecg-cpp-arrhythmia/src/confusion_matrix.cpp
-CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o: CMakeFiles/ecg.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o -MF CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o.d -o CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/confusion_matrix.cpp
-
-CMakeFiles/ecg.dir/src/confusion_matrix.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ecg.dir/src/confusion_matrix.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Applications/VsCode/ecg-cpp-arrhythmia/src/confusion_matrix.cpp > CMakeFiles/ecg.dir/src/confusion_matrix.cpp.i
-
-CMakeFiles/ecg.dir/src/confusion_matrix.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ecg.dir/src/confusion_matrix.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Applications/VsCode/ecg-cpp-arrhythmia/src/confusion_matrix.cpp -o CMakeFiles/ecg.dir/src/confusion_matrix.cpp.s
+CMakeFiles/ecg.dir/src/ecg_model.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ecg.dir/src/ecg_model.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Applications/VsCode/ecg-cpp-arrhythmia/src/ecg_model.cpp -o CMakeFiles/ecg.dir/src/ecg_model.cpp.s
 
 CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o: CMakeFiles/ecg.dir/flags.make
 CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o: /Applications/VsCode/ecg-cpp-arrhythmia/src/ecg_analyzer.cpp
 CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o: CMakeFiles/ecg.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o -MF CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o.d -o CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/ecg_analyzer.cpp
 
 CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.i: cmake_force
@@ -170,29 +114,53 @@ CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Applications/VsCode/ecg-cpp-arrhythmia/src/ecg_analyzer.cpp -o CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.s
 
+CMakeFiles/ecg.dir/src/detection_scorer.cpp.o: CMakeFiles/ecg.dir/flags.make
+CMakeFiles/ecg.dir/src/detection_scorer.cpp.o: /Applications/VsCode/ecg-cpp-arrhythmia/src/detection_scorer.cpp
+CMakeFiles/ecg.dir/src/detection_scorer.cpp.o: CMakeFiles/ecg.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ecg.dir/src/detection_scorer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ecg.dir/src/detection_scorer.cpp.o -MF CMakeFiles/ecg.dir/src/detection_scorer.cpp.o.d -o CMakeFiles/ecg.dir/src/detection_scorer.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/detection_scorer.cpp
+
+CMakeFiles/ecg.dir/src/detection_scorer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ecg.dir/src/detection_scorer.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Applications/VsCode/ecg-cpp-arrhythmia/src/detection_scorer.cpp > CMakeFiles/ecg.dir/src/detection_scorer.cpp.i
+
+CMakeFiles/ecg.dir/src/detection_scorer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ecg.dir/src/detection_scorer.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Applications/VsCode/ecg-cpp-arrhythmia/src/detection_scorer.cpp -o CMakeFiles/ecg.dir/src/detection_scorer.cpp.s
+
+CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o: CMakeFiles/ecg.dir/flags.make
+CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o: /Applications/VsCode/ecg-cpp-arrhythmia/src/confusion_matrix.cpp
+CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o: CMakeFiles/ecg.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o -MF CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o.d -o CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o -c /Applications/VsCode/ecg-cpp-arrhythmia/src/confusion_matrix.cpp
+
+CMakeFiles/ecg.dir/src/confusion_matrix.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ecg.dir/src/confusion_matrix.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Applications/VsCode/ecg-cpp-arrhythmia/src/confusion_matrix.cpp > CMakeFiles/ecg.dir/src/confusion_matrix.cpp.i
+
+CMakeFiles/ecg.dir/src/confusion_matrix.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ecg.dir/src/confusion_matrix.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Applications/VsCode/ecg-cpp-arrhythmia/src/confusion_matrix.cpp -o CMakeFiles/ecg.dir/src/confusion_matrix.cpp.s
+
 # Object files for target ecg
 ecg_OBJECTS = \
 "CMakeFiles/ecg.dir/src/record_loader.cpp.o" \
-"CMakeFiles/ecg.dir/src/biquad_filter.cpp.o" \
-"CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o" \
-"CMakeFiles/ecg.dir/src/feature_extractor.cpp.o" \
-"CMakeFiles/ecg.dir/src/logistic_regression.cpp.o" \
-"CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o" \
-"CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o"
+"CMakeFiles/ecg.dir/src/ecg_model.cpp.o" \
+"CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o" \
+"CMakeFiles/ecg.dir/src/detection_scorer.cpp.o" \
+"CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o"
 
 # External object files for target ecg
 ecg_EXTERNAL_OBJECTS =
 
 libecg.a: CMakeFiles/ecg.dir/src/record_loader.cpp.o
-libecg.a: CMakeFiles/ecg.dir/src/biquad_filter.cpp.o
-libecg.a: CMakeFiles/ecg.dir/src/rpeak_detector.cpp.o
-libecg.a: CMakeFiles/ecg.dir/src/feature_extractor.cpp.o
-libecg.a: CMakeFiles/ecg.dir/src/logistic_regression.cpp.o
-libecg.a: CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o
+libecg.a: CMakeFiles/ecg.dir/src/ecg_model.cpp.o
 libecg.a: CMakeFiles/ecg.dir/src/ecg_analyzer.cpp.o
+libecg.a: CMakeFiles/ecg.dir/src/detection_scorer.cpp.o
+libecg.a: CMakeFiles/ecg.dir/src/confusion_matrix.cpp.o
 libecg.a: CMakeFiles/ecg.dir/build.make
 libecg.a: CMakeFiles/ecg.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX static library libecg.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Applications/VsCode/ecg-cpp-arrhythmia/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libecg.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/ecg.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/ecg.dir/link.txt --verbose=$(VERBOSE)
 

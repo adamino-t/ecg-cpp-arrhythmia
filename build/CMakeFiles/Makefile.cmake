@@ -54,4 +54,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/wfdb.dir/DependInfo.cmake"
   "CMakeFiles/ecg.dir/DependInfo.cmake"
   "CMakeFiles/wfdb_to_csv.dir/DependInfo.cmake"
+  "CMakeFiles/ecg_main.dir/DependInfo.cmake"
   )
